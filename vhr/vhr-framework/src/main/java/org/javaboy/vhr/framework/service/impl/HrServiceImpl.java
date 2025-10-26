@@ -12,7 +12,7 @@ import org.springframework.stereotype.Service;
 
 /**
  * <p>
- *  服务实现类
+ * 服务实现类
  * </p>
  *
  * @author javaboy
@@ -33,6 +33,8 @@ public class HrServiceImpl extends ServiceImpl<HrMapper, Hr> implements IHrServi
         if (hr == null) {
             throw new UsernameNotFoundException("用户不存在，登录失败");
         }
+
+        
         hr.setRoles(hrMapper.getHrRolesByHrId(hr.getId()));
         return hr;
     }
